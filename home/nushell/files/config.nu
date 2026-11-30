@@ -119,7 +119,7 @@ def fish-completer [place] {
     | str replace --all "'" "\\'"
 
     ^fish --command $"complete '--do-complete=($escaped_spans)'"
-    | from tsv --flexible --noheaders --no-infer
+    | from tsv --flexible --noheaders
     | rename value description
     | update value {|row|
         let value = $row.value
