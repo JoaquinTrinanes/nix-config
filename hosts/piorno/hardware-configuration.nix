@@ -22,7 +22,7 @@
 
   services.tuned.enable = true;
 
-  environment.systemPackages = builtins.attrValues { inherit (pkgs.nvtopPackages) amd; };
+  environment.systemPackages = builtins.attrValues { inherit (pkgs) nvtop; };
 
   # fix flickering while promting for LUKS password, NixOS/nixpkgs#202846
   hardware.amdgpu.initrd.enable = false;
