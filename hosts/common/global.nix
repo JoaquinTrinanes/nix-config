@@ -154,5 +154,6 @@ in
   services.tailscale = lib.mkDefault {
     enable = true;
     disableUpstreamLogging = true;
+    extraSetFlags = [ "--operator=${config.users.users.joaquin.name}" ];
   };
 }

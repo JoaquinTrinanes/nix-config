@@ -418,4 +418,6 @@
   };
 
   home.stateVersion = "25.05";
+
+  services.tailscale-systray.enable = lib.mkDefault true;
 }
