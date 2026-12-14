@@ -150,4 +150,9 @@ in
     viAlias = true;
     vimAlias = true;
   };
+
+  services.tailscale = lib.mkDefault {
+    enable = true;
+    disableUpstreamLogging = true;
+  };
 }
