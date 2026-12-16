@@ -175,9 +175,6 @@ if vim.lsp.inlay_hint then
   Snacks.toggle.inlay_hints():map("<leader>uh")
 end
 
--- quit
-map("n", "<leader>qq", "<Cmd>qa<CR>", { desc = "Quit All" })
-
 -- highlights under cursor
 map("n", "<leader>ui", vim.show_pos, { desc = "Inspect Pos" })
 map("n", "<leader>uI", function()
@@ -211,8 +208,15 @@ map("n", "<leader><Tab>]", "<Cmd>tabnext<CR>", { desc = "Next Tab" })
 map("n", "<leader><Tab>d", "<Cmd>tabclose<CR>", { desc = "Close Tab" })
 map("n", "<leader><Tab>[", "<Cmd>tabprevious<CR>", { desc = "Previous Tab" })
 
-map("n", "Q", "@qj")
-map("x", "Q", ":norm @q<CR>")
+map("n", "<leader>Q", "@qj")
+map("x", "<leader>Q", ":norm @q<CR>")
+
+map("n", "<leader>qq", function()
+  local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+  vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end, { desc = "Clear cursors" })
+
+map("n", "<leader>qr", "gQ", { desc = "Restore cursors" })
 
 -- Ctrl-Backspace to delete previous word in insert mode
 map("i", "<C-BS>", "<C-W>")
