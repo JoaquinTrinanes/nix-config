@@ -28,6 +28,21 @@ vim.api.nvim_create_autocmd("VimResized", {
   end,
 })
 
+vim.api.nvim_create_autocmd("LspProgress", {
+  group = U.augroup("lsp-show-progress"),
+  callback = function(ev)
+    local value = ev.data.params.value
+    vim.api.nvim_echo({ { value.message or "done" } }, false, {
+      id = "lsp." .. ev.data.client_id,
+      kind = "progress",
+      source = "vim.lsp",
+      title = value.title,
+      status = value.kind ~= "end" and "running" or "success",
+      percent = value.percentage,
+    })
+  end,
+})
+
 -- go to last loc when opening a buffer
 -- TODO: compare against plugin-less nvim config
 -- vim.api.nvim_create_autocmd("BufReadPost", {
@@ -53,6 +68,7 @@ vim.api.nvim_create_autocmd("FileType", {
   pattern = {
     "PlenaryTestPopup",
     "checkhealth",
+    "dap-float",
     "dbout",
     "gitsigns-blame",
     "grug-far",
@@ -63,10 +79,10 @@ vim.api.nvim_create_autocmd("FileType", {
     "neotest-summary",
     "notify",
     "qf",
+    "snacks_dashboard",
     "spectre_panel",
     "startuptime",
     "tsplayground",
-    "snacks_dashboard",
   },
   callback = function(event)
     vim.bo[event.buf].buflisted = false
@@ -124,7 +140,7 @@ vim.api.nvim_create_autocmd("BufWinEnter", {
     local buf = event.buf
     local bo = vim.bo[buf]
 
-    if not bo.modifiable then
+    if not bo.modifiable or bo.buftype ~= "" then
       vim.wo.colorcolumn = ""
     end
   end,

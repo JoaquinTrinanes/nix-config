@@ -1,5 +1,3 @@
-local U = require("config.util")
-
 ---@type LazyPluginSpec[]
 return {
   {
@@ -27,9 +25,10 @@ return {
         },
       },
     },
+    ---@module 'lazydev'
+    ---@type lazydev.Config
     opts = {
       library = {
-        { path = "${3rd}/luv/library", words = { "vim%.uv" } },
         { path = "snacks.nvim", words = { "Snacks" } },
         { path = "lazy.nvim" },
       },

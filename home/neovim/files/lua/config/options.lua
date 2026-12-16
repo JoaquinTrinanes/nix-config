@@ -83,7 +83,7 @@ o.foldlevel = 99
 o.foldtext = ""
 
 o.list = true
-opt.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
+opt.listchars = { tab = ">-", trail = "·", nbsp = "␣" }
 
 -- Preview substitutions live
 o.inccommand = "split"
@@ -108,7 +108,7 @@ vim.g.dbs = {
       local port = vim.env.PGPORT or vim.env.DB_PORT or vim.env.DATABASE_PORT or "5432"
       local name = vim.env.PGDATABASE or vim.env.DB_NAME or vim.env.DB_DATABASE or vim.env.DATABASE_NAME
 
-      if not (user and pass and name and host) then
+      if not (user and name and host) then
         return nil
       end
 
@@ -117,13 +117,24 @@ vim.g.dbs = {
         host = "127.0.0.1"
       end
 
-      return string.format("%s://%s:%s@%s:%s/%s", proto, user, pass, host, port, name)
+      return string.format(
+        "%s://%s%s@%s:%s%s",
+        proto,
+        user,
+        pass and string.format(":%s", pass) or "",
+        host,
+        port,
+        name and string.format("/%s", name) or ""
+      )
     end,
   },
 }
 
+vim.opt.matchpairs:append("<:>")
+
 vim.api.nvim_create_user_command("FtPlugin", function(opts)
-  local filetype = opts.args
+  local filetype = opts.args ~= "" and opts.args or vim.bo.filetype
+
   local rtp = vim.opt.runtimepath:get()
 
   local already_opened_file = false
@@ -149,6 +160,6 @@ vim.api.nvim_create_user_command("FtPlugin", function(opts)
     end
   end
 end, {
-  nargs = 1,
+  nargs = "?",
   complete = "filetype",
 })

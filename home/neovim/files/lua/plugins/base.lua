@@ -3,25 +3,10 @@ local M = {
   {
     "julienvincent/hunk.nvim",
     cmd = { "HunkDiffEditor" },
+    ---@module 'hunk'
+    ---@type hunk.Config
     opts = {
       hooks = {
-        ---@class HunkTree
-        ---@class HunkChangeset
-        ---@field filepath string
-        ---@field hunks { left: [number, number]; right: [number, number] }[]
-        ---@field left_filepath string
-        ---@field right_filepath string
-        ---@field selected boolean
-        ---@field selected_lines { left: integer[]; right: integer[]; }
-        ---@field type "added" | "modified" | "deleted"
-        ---@class HunkTreeMountOpts
-        ---@field changeset table<string, HunkChangeset>
-        ---@field on_open fun(change: HunkChangeset, opts: {tree: HunkTree?; })
-        ---@class HunkContext
-        ---@field buf integer
-        ---@field opts HunkTreeMountOpts
-        ---@field tree table
-        ---@param context HunkContext
         on_tree_mount = function(context)
           if vim.fn.hasmapto("j", "n") == 1 then
             vim.keymap.set({ "n", "x" }, "j", "j", {
@@ -36,16 +21,25 @@ local M = {
               buffer = context.buf,
             })
           end
-
           vim.keymap.set("n", "<space>ff", function()
             Snacks.picker.pick({
               items = vim
                 .iter(context.opts.changeset)
-                ---@param v HunkChangeset
-                :map(function(k, v)
-                  ---@type snacks.picker.Item
-                  return { file = v.filepath, text = k, change = v }
-                end)
+                :map(
+                  ---@class HunkChangeset
+                  ---@field filepath string
+                  ---@field hunks { left: [number, number]; right: [number, number] }[]
+                  ---@field left_filepath string
+                  ---@field right_filepath string
+                  ---@field selected boolean
+                  ---@field selected_lines { left: integer[]; right: integer[]; }
+                  ---@field type "added" | "modified" | "deleted"
+                  ---@param v HunkChangeset
+                  function(k, v)
+                    ---@type snacks.picker.Item
+                    return { file = v.filepath, text = k, change = v }
+                  end
+                )
                 :totable(),
               confirm = function(_, item)
                 context.opts.on_open(item.change, { tree = context.tree })
@@ -56,6 +50,7 @@ local M = {
       },
       ui = {
         tree = {
+          use_float = true,
           mode = "flat",
           -- width = 100,
         },

@@ -20,10 +20,12 @@ return {
     ---@type snacks.Config
     opts = {
       image = image_config,
+      win = { border = vim.o.winborder },
       picker = {
         sources = {
           ---@type snacks.picker.files.Config
           files = { hidden = true },
+          grep = { hidden = true },
         },
         layouts = {
           select = {

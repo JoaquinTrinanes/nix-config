@@ -23,7 +23,6 @@ return {
   },
   {
     "saghen/blink.cmp",
-    event = "VeryLazy",
     version = "1.*",
     dependencies = {
       {

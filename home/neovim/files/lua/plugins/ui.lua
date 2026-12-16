@@ -88,7 +88,7 @@ return {
       options = {
         theme = "auto",
         globalstatus = true,
-        disabled_filetypes = { statusline = { "dashboard", "alpha" } },
+        disabled_filetypes = { statusline = { "snacks_dashboard" } },
         icons_enabled = vim.o.termguicolors,
       },
       ---@class LualineSectionItem
