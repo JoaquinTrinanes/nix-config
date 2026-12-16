@@ -2,7 +2,7 @@
 local M = {
   {
     "julienvincent/hunk.nvim",
-    cmd = { "DiffEditor" },
+    cmd = { "HunkDiffEditor" },
     opts = {
       hooks = {
         ---@class HunkTree

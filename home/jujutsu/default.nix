@@ -163,7 +163,7 @@
           edit-args = [
             "-n"
             "-c"
-            "DiffEditor $left $right $output"
+            "HunkDiffEditor $left $right $output"
           ];
         };
       };
